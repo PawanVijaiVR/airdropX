@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080c18">
+    <title>AirDropX — Grab it. Throw it. Share it.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script type="module" src="{{ url_for('static', filename='app.js') }}"></script>
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="AirDropX home">
+          <span class="brand-mark"><span></span><span></span><span></span></span>
+          <span>AIRDROP<span class="brand-x">X</span></span>
+        </a>
+        <div class="device-identity">
+          <span class="online-dot"></span>
+          <span id="local-device">{{ device_name }}</span>
+          <span class="identity-label">THIS DEVICE</span>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> UNIVERSAL AIR GESTURE TRANSFER</p>
+          <h1>Grab it.<br><span>Throw it.</span> Share it.</h1>
+          <p class="hero-description">Move files through the air. Your devices are on the same network, ready when you are.</p>
+          <div class="hero-actions">
+            <label class="button button-primary" for="file-input">
+              <span class="button-icon">＋</span> Choose a file
+            </label>
+            <button class="button button-quiet" id="camera-button" type="button">
+              <span class="camera-icon">◉</span> Enable gesture control
+            </button>
+            <input id="file-input" type="file" hidden>
+          </div>
+          <div id="selected-file" class="selected-file" hidden></div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="orbit orbit-outer"></div>
+          <div class="orbit orbit-inner"></div>
+          <div class="visual-card visual-card-back"><span class="file-glyph">▧</span><span>photo.png</span></div>
+          <div class="visual-card visual-card-front"><span class="file-glyph">↗</span><span>Ready to fly</span></div>
+          <div class="visual-core"><span>AX</span></div>
+          <div class="visual-particle particle-one"></div>
+          <div class="visual-particle particle-two"></div>
+          <div class="visual-particle particle-three"></div>
+        </div>
+      </section>
+
+      <section class="gesture-panel" id="gesture-panel">
+        <div class="gesture-camera">
+          <video id="camera-video" autoplay playsinline muted></video>
+          <div class="camera-placeholder" id="camera-placeholder">
+            <span class="camera-placeholder-icon">◉</span>
+            <span>Camera is off</span>
+            <small>Enable gesture control to grab and throw</small>
+          </div>
+          <div class="camera-status"><span class="online-dot"></span><span id="gesture-status">GESTURE CONTROL OFF</span></div>
+          <div class="gesture-pointer" id="gesture-pointer"></div>
+        </div>
+        <div class="gesture-guide">
+          <p class="eyebrow">AIR CONTROL</p>
+          <h2>One pinch.<br>One throw.</h2>
+          <p>Pinch to grab your selected file. Move your hand over a nearby device, then open your hand to send.</p>
+          <div class="gesture-steps">
+            <div class="gesture-step"><span class="step-number">01</span><span><b>Choose</b><small>Select a file to share</small></span></div>
+            <div class="gesture-step"><span class="step-number">02</span><span><b>Grab</b><small>Pinch your fingers together</small></span></div>
+            <div class="gesture-step"><span class="step-number">03</span><span><b>Release</b><small>Open hand over a device</small></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="devices-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="online-dot"></span> LOCAL NETWORK</p>
+            <h2>Nearby devices <span id="device-count" class="count-pill">0</span></h2>
+          </div>
+          <span class="discovery-label"><span class="radar-dot"></span> AUTO-DISCOVERY ON</span>
+        </div>
+        <div id="device-grid" class="device-grid" aria-live="polite">
+          <div class="empty-state" id="device-empty">
+            <span class="radar"></span>
+            <b>Scanning your network</b>
+            <small>Open AirDropX on another device connected to this Wi-Fi.</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="activity-grid">
+        <div class="activity-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">INCOMING</p><h2>Transfer requests</h2></div>
+            <span id="incoming-count" class="count-pill">0</span>
+          </div>
+          <div id="incoming-list" class="activity-list">
+            <p class="quiet-empty">No incoming requests yet.</p>
+          </div>
+        </div>
+        <div class="activity-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">RECENT</p><h2>Received files</h2></div>
+          </div>
+          <div id="history-list" class="activity-list">
+            <p class="quiet-empty">Files you accept will appear here.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="outgoing-panel" id="outgoing-panel" hidden>
+        <p class="eyebrow">IN FLIGHT</p>
+        <div id="outgoing-list" class="activity-list"></div>
+      </section>
+
+      <footer>
+        <span>AirDropX <span class="footer-divider">/</span> Grab it. Throw it. Share it.</span>
+        <span>Private transfers. Receiver approval required.</span>
+      </footer>
+    </main>
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  </body>
+</html>
